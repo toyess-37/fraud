@@ -1,0 +1,172 @@
+{
+ "compare": {
+  "benchmark, seeds 940-959": {
+   "files": 20,
+   "models": {
+    "ours only": {
+     "score": 99.0,
+     "recall": 49.6,
+     "ring_precision": 25.0,
+     "ring_recall": 24.4
+    },
+    "shipped average": {
+     "score": 99.9,
+     "recall": 50.0,
+     "ring_precision": 25.0,
+     "ring_recall": 24.9
+    },
+    "ours and outside": {
+     "score": 99.6,
+     "recall": 50.0,
+     "ring_precision": 24.9,
+     "ring_recall": 24.7
+    }
+   }
+  },
+  "my styles, seeds 64-67": {
+   "files": 20,
+   "models": {
+    "ours only": {
+     "score": 95.4,
+     "recall": 49.6,
+     "ring_precision": 23.9,
+     "ring_recall": 21.9
+    },
+    "shipped average": {
+     "score": 94.5,
+     "recall": 49.5,
+     "ring_precision": 23.2,
+     "ring_recall": 21.8
+    },
+    "ours and outside": {
+     "score": 92.9,
+     "recall": 49.5,
+     "ring_precision": 21.5,
+     "ring_recall": 21.8
+    }
+   }
+  },
+  "ChatGPT suite, 12 unlocked types x2": {
+   "files": 24,
+   "models": {
+    "ours only": {
+     "score": 91.6,
+     "recall": 46.4,
+     "ring_precision": 23.3,
+     "ring_recall": 22.0
+    },
+    "shipped average": {
+     "score": 99.3,
+     "recall": 49.9,
+     "ring_precision": 25.0,
+     "ring_recall": 24.4
+    },
+    "ours and outside": {
+     "score": 99.7,
+     "recall": 50.0,
+     "ring_precision": 24.9,
+     "ring_recall": 24.8
+    }
+   }
+  },
+  "small organiser-like rings": {
+   "files": 4,
+   "models": {
+    "ours only": {
+     "score": 94.4,
+     "recall": 50.0,
+     "ring_precision": 22.7,
+     "ring_recall": 21.7
+    },
+    "shipped average": {
+     "score": 95.2,
+     "recall": 50.0,
+     "ring_precision": 22.9,
+     "ring_recall": 22.3
+    },
+    "ours and outside": {
+     "score": 94.6,
+     "recall": 50.0,
+     "ring_precision": 22.6,
+     "ring_recall": 22.1
+    }
+   }
+  },
+  "honest dispersed shops": {
+   "files": 4,
+   "models": {
+    "ours only": {
+     "score": 80.1,
+     "recall": 49.7,
+     "ring_precision": 7.5,
+     "ring_recall": 22.9
+    },
+    "shipped average": {
+     "score": 75.1,
+     "recall": 49.5,
+     "ring_precision": 2.6,
+     "ring_recall": 22.9
+    },
+    "ours and outside": {
+     "score": 74.8,
+     "recall": 49.4,
+     "ring_precision": 2.5,
+     "ring_recall": 22.9
+    }
+   }
+  }
+ },
+ "locked": {
+  "02_low_prevalence": {
+   "files": 5,
+   "models": {
+    "shipped average": {
+     "score": 100.0,
+     "recall": 50.0,
+     "ring_precision": 25.0,
+     "ring_recall": 25.0
+    },
+    "ours only": {
+     "score": 100.0,
+     "recall": 50.0,
+     "ring_precision": 25.0,
+     "ring_recall": 25.0
+    }
+   }
+  },
+  "06_households": {
+   "files": 5,
+   "models": {
+    "shipped average": {
+     "score": 99.6,
+     "recall": 50.0,
+     "ring_precision": 25.0,
+     "ring_recall": 24.6
+    },
+    "ours only": {
+     "score": 98.4,
+     "recall": 50.0,
+     "ring_precision": 24.6,
+     "ring_recall": 23.8
+    }
+   }
+  },
+  "09_dense_local_market": {
+   "files": 5,
+   "models": {
+    "shipped average": {
+     "score": 98.3,
+     "recall": 50.0,
+     "ring_precision": 25.0,
+     "ring_recall": 23.3
+    },
+    "ours only": {
+     "score": 94.2,
+     "recall": 49.6,
+     "ring_precision": 25.0,
+     "ring_recall": 19.6
+    }
+   }
+  }
+ }
+}

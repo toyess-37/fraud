@@ -1,0 +1,173 @@
+rbi:
+  type: web
+  title: Reserve Bank of India (Digital Lending) Directions, 2025
+  author: Reserve Bank of India
+  date: 2025
+  url: https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12848
+
+bt:
+  type: article
+  title: Small-ticket loans drive India's digital lending boom; average ticket size rises to Rs 18,802
+  publisher: Business Today
+  date: 2026-10-01
+  url: https://www.businesstoday.in/personal-finance/story/small-ticket-loans-drive-indias-digital-lending-boom-average-ticket-size-rises-to-rs18802-says-report-559112-2026-10-01
+
+ibef:
+  type: web
+  title: Fintech deepens access to formal credit with 11 crore loans in FY25
+  publisher: IBEF
+  date: 2025
+  url: https://www.ibef.org/news/fintech-deepens-access-to-formal-credit-with-11-crore-loans-in-fy25
+
+cms:
+  type: report
+  title: "Comprehensive Modular Survey: Telecom 2025"
+  author: Ministry of Statistics and Programme Implementation
+  date: 2025-05
+  url: https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/may/doc2025529560001.pdf
+
+meity:
+  type: report
+  title: Press release on Common Services Centres
+  author: Ministry of Electronics and Information Technology
+  date: 2025-09
+  url: https://negd.gov.in/wp-content/uploads/2025/09/PIB2166898.pdf
+
+uidai:
+  type: article
+  title: UIDAI on 1 January birth dates in Aadhaar
+  publisher: Scroll.in
+  url: https://scroll.in/latest/838646/scroll_in
+
+trai:
+  type: article
+  title: Once a mobile number is deactivated, it is not assigned to a new user for 90 days, TRAI to Supreme Court
+  publisher: LiveLaw
+  url: https://www.livelaw.in/top-stories/once-a-mobile-number-is-deactivated-it-is-not-assigned-to-a-new-user-for-90-days-trai-to-supreme-court-241506
+
+tu:
+  type: article
+  title: India's digital fraud rate nearly double global average, says TransUnion report
+  publisher: Outlook Business
+  date: 2026-06
+  url: https://www.outlookbusiness.com/news/india-digital-fraud-rate-nearly-double-global-average-at-71-says-transunion-report
+
+cbi:
+  type: article
+  title: "Mule accounts case: CBI finds banks ignored address verification, breached KYC norms"
+  publisher: Free Press Journal
+  date: 2025-07
+  url: https://www.freepressjournal.in/india/mule-accounts-case-cbi-finds-banks-ignored-address-verification-breached-kyc-norms
+
+astr:
+  type: article
+  title: Facial recognition helps Indian authorities identify SIM fraudsters
+  publisher: Biometric Update
+  date: 2023-05
+  url: https://www.biometricupdate.com/202305/facial-recognition-helps-indian-authorities-identify-sim-fraudsters
+
+delhi:
+  type: article
+  title: Delhi Police busts loan fraud racket
+  publisher: Asianet Newsable
+  date: 2026-10-03
+  url: https://newsable.asianetnews.com/india/delhi-police-busts-loan-fraud-racket-one-held-for-7-30l-scam-articleshow-ng9nt84
+
+phua09:
+  type: article
+  title: On the communal analysis suspicion scoring for identity crime in streaming credit applications
+  author: ["Phua, Clifton", "Gayler, Ross", "Lee, Vincent", "Smith-Miles, Kate"]
+  date: 2009
+  parent:
+    type: periodical
+    title: European Journal of Operational Research
+
+phua12:
+  type: article
+  title: Resilient identity crime detection
+  author: ["Phua, Clifton", "Smith-Miles, Kate", "Lee, Vincent", "Gayler, Ross"]
+  date: 2012
+  parent:
+    type: periodical
+    title: IEEE Transactions on Knowledge and Data Engineering
+
+copycatch:
+  type: article
+  title: "CopyCatch: stopping group attacks by spotting lockstep behavior in social networks"
+  author: ["Beutel, Alex", "Xu, Wanhong", "Guruswami, Venkatesan", "Palow, Christopher", "Faloutsos, Christos"]
+  date: 2013
+  parent:
+    type: proceedings
+    title: Proceedings of WWW
+
+catchsync:
+  type: article
+  title: "CatchSync: catching synchronized behavior in large directed graphs"
+  author: ["Jiang, Meng", "Cui, Peng", "Beutel, Alex", "Faloutsos, Christos", "Yang, Shiqiang"]
+  date: 2014
+  parent:
+    type: proceedings
+    title: Proceedings of KDD
+
+crossspot:
+  type: article
+  title: A general suspiciousness metric for dense blocks in multimodal data
+  author: ["Jiang, Meng", "Beutel, Alex", "Cui, Peng", "Hooi, Bryan", "Yang, Shiqiang", "Faloutsos, Christos"]
+  date: 2015
+  parent:
+    type: proceedings
+    title: Proceedings of ICDM
+
+fraudar:
+  type: article
+  title: "FRAUDAR: bounding graph fraud in the face of camouflage"
+  author: ["Hooi, Bryan", "Song, Hyun Ah", "Beutel, Alex", "Shah, Neil", "Shin, Kijung", "Faloutsos, Christos"]
+  date: 2016
+  parent:
+    type: proceedings
+    title: Proceedings of KDD
+
+slicendice:
+  type: article
+  title: "SliceNDice: mining suspicious multi-attribute entity groups with multi-view graphs"
+  author: ["Nilforoshan, Hamed", "Shah, Neil"]
+  date: 2019
+  parent:
+    type: proceedings
+    title: Proceedings of IEEE DSAA
+
+fellegi:
+  type: article
+  title: A theory for record linkage
+  author: ["Fellegi, Ivan P.", "Sunter, Alan B."]
+  date: 1969
+  parent:
+    type: periodical
+    title: Journal of the American Statistical Association
+
+tobin:
+  type: article
+  title: Domain randomization for transferring deep neural networks from simulation to the real world
+  author: ["Tobin, Josh", "Fong, Rachel", "Ray, Alex", "Schneider, Jonas", "Zaremba, Wojciech", "Abbeel, Pieter"]
+  date: 2017
+  parent:
+    type: proceedings
+    title: IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)
+
+lipton:
+  type: article
+  title: Optimal thresholding of classifiers to maximize F1 measure
+  author: ["Lipton, Zachary C.", "Elkan, Charles", "Narayanaswamy, Balakrishnan"]
+  date: 2014
+  parent:
+    type: proceedings
+    title: Machine Learning and Knowledge Discovery in Databases (ECML PKDD)
+
+sklearn:
+  type: article
+  title: "Scikit-learn: machine learning in Python"
+  author: ["Pedregosa, Fabian", "others"]
+  date: 2011
+  parent:
+    type: periodical
+    title: Journal of Machine Learning Research

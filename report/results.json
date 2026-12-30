@@ -1,0 +1,261 @@
+{
+ "unseen_styles": {
+  "textbook": {
+   "ours": {
+    "score": 96.334,
+    "recall": 0.999,
+    "ring_precision": 0.915,
+    "ring_recall": 0.941
+   },
+   "families": {
+    "device farm": {
+     "rows_caught": 1.0,
+     "rings_found": 1.0,
+     "rings": 29
+    },
+    "shared account": {
+     "rows_caught": 1.0,
+     "rings_found": 1.0,
+     "rings": 26
+    },
+    "sim rotation": {
+     "rows_caught": 0.994,
+     "rings_found": 0.714,
+     "rings": 14
+    }
+   },
+   "rivals": {
+    "kit baseline": 89.5,
+    "shared id within 3 days": 90.7,
+    "isolation forest": 86.4
+   }
+  },
+  "crowded": {
+   "ours": {
+    "score": 92.142,
+    "recall": 0.992,
+    "ring_precision": 0.828,
+    "ring_recall": 0.875
+   },
+   "families": {
+    "device farm": {
+     "rows_caught": 1.0,
+     "rings_found": 1.0,
+     "rings": 24
+    },
+    "mule accounts": {
+     "rows_caught": 0.987,
+     "rings_found": 0.8,
+     "rings": 40
+    }
+   },
+   "rivals": {
+    "kit baseline": 20.4,
+    "shared id within 3 days": 31.7,
+    "isolation forest": 30.5
+   }
+  },
+  "quiet": {
+   "ours": {
+    "score": 97.779,
+    "recall": 0.985,
+    "ring_precision": 0.957,
+    "ring_recall": 0.984
+   },
+   "families": {
+    "one branch burst": {
+     "rows_caught": 1.0,
+     "rings_found": 1.0,
+     "rings": 24
+    },
+    "synthetic identity": {
+     "rows_caught": 0.947,
+     "rings_found": 0.958,
+     "rings": 24
+    },
+    "velocity burst": {
+     "rows_caught": 1.0,
+     "rings_found": 1.0,
+     "rings": 16
+    }
+   },
+   "rivals": {
+    "kit baseline": 0.0,
+    "shared id within 3 days": 0.0,
+    "isolation forest": 38.6
+   }
+  },
+  "chained": {
+   "ours": {
+    "score": 79.367,
+    "recall": 0.979,
+    "ring_precision": 0.592,
+    "ring_recall": 0.625
+   },
+   "families": {
+    "chain": {
+     "rows_caught": 0.988,
+     "rings_found": 0.833,
+     "rings": 48
+    },
+    "slow mule pool": {
+     "rows_caught": 0.953,
+     "rings_found": 0.0,
+     "rings": 16
+    }
+   },
+   "rivals": {
+    "kit baseline": 75.8,
+    "shared id within 3 days": 66.9,
+    "isolation forest": 74.5
+   }
+  },
+  "cloned": {
+   "ours": {
+    "score": 100.0,
+    "recall": 1.0,
+    "ring_precision": 1.0,
+    "ring_recall": 1.0
+   },
+   "families": {
+    "cafe cover": {
+     "rows_caught": 1.0,
+     "rings_found": 1.0,
+     "rings": 24
+    },
+    "cloned fingerprint": {
+     "rows_caught": 1.0,
+     "rings_found": 1.0,
+     "rings": 32
+    }
+   },
+   "rivals": {
+    "kit baseline": 3.6,
+    "shared id within 3 days": 18.4,
+    "isolation forest": 17.8
+   }
+  }
+ },
+ "left_out": {
+  "one till": {
+   "held_out": {
+    "score": 79.091,
+    "recall": 0.997,
+    "ring_precision": 0.45,
+    "ring_recall": 0.72,
+    "rows_caught": 0.997,
+    "rings_found": 0.712,
+    "rings": 52
+   },
+   "trained_on": {
+    "score": 94.92,
+    "recall": 0.994,
+    "ring_precision": 0.942,
+    "ring_recall": 0.866,
+    "rows_caught": 0.994,
+    "rings_found": 0.865,
+    "rings": 52
+   }
+  },
+  "reset farm": {
+   "held_out": {
+    "score": 91.087,
+    "recall": 0.998,
+    "ring_precision": 0.946,
+    "ring_recall": 0.7,
+    "rows_caught": 0.999,
+    "rings_found": 0.712,
+    "rings": 52
+   },
+   "trained_on": {
+    "score": 99.432,
+    "recall": 1.0,
+    "ring_precision": 0.977,
+    "ring_recall": 1.0,
+    "rows_caught": 1.0,
+    "rings_found": 1.0,
+    "rings": 52
+   }
+  },
+  "relay": {
+   "held_out": {
+    "score": 59.159,
+    "recall": 0.843,
+    "ring_precision": 0.275,
+    "ring_recall": 0.407,
+    "rows_caught": 0.858,
+    "rings_found": 0.423,
+    "rings": 52
+   },
+   "trained_on": {
+    "score": 99.357,
+    "recall": 0.999,
+    "ring_precision": 0.977,
+    "ring_recall": 1.0,
+    "rows_caught": 0.999,
+    "rings_found": 1.0,
+    "rings": 52
+   }
+  },
+  "branch camp": {
+   "held_out": {
+    "score": 96.779,
+    "recall": 0.951,
+    "ring_precision": 1.0,
+    "ring_recall": 0.969,
+    "rows_caught": 0.951,
+    "rings_found": 0.962,
+    "rings": 52
+   },
+   "trained_on": {
+    "score": 96.928,
+    "recall": 0.965,
+    "ring_precision": 0.948,
+    "ring_recall": 1.0,
+    "rows_caught": 0.962,
+    "rings_found": 1.0,
+    "rings": 52
+   }
+  },
+  "shop cover": {
+   "held_out": {
+    "score": 73.1,
+    "recall": 0.984,
+    "ring_precision": 0.632,
+    "ring_recall": 0.324,
+    "rows_caught": 0.987,
+    "rings_found": 0.365,
+    "rings": 52
+   },
+   "trained_on": {
+    "score": 99.041,
+    "recall": 1.0,
+    "ring_precision": 0.962,
+    "ring_recall": 1.0,
+    "rows_caught": 1.0,
+    "rings_found": 1.0,
+    "rings": 52
+   }
+  },
+  "slow drip": {
+   "held_out": {
+    "score": 54.878,
+    "recall": 0.974,
+    "ring_precision": 0.013,
+    "ring_recall": 0.234,
+    "rows_caught": 0.974,
+    "rings_found": 0.288,
+    "rings": 52
+   },
+   "trained_on": {
+    "score": 99.041,
+    "recall": 1.0,
+    "ring_precision": 0.962,
+    "ring_recall": 1.0,
+    "rows_caught": 1.0,
+    "rings_found": 1.0,
+    "rings": 52
+   }
+  }
+ }
+}
