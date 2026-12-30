@@ -1,3 +1,5 @@
+"""The contest's scoring formula."""
+
 import numpy as np
 
 # The published metric, on rows indexed 0..n-1. truth: ring name per row, "" for honest.

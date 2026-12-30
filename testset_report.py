@@ -1,3 +1,5 @@
+"""Scores the submitted test set with this detector and three simpler ones (report/testset.json)."""
+
 import json
 from pathlib import Path
 

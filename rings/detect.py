@@ -1,3 +1,5 @@
+"""The whole detector, from records to scores and rings, including the final repairs."""
+
 from pathlib import Path
 
 import numpy as np
@@ -13,7 +15,7 @@ MODEL = Path(__file__).resolve().parent.parent / "models" / "heads.json"
 
 
 class Case:
-    # Everything about one application file that can be computed before any trained model is consulted.
+    """Everything about one application file that can be computed before any trained model is consulted."""
     def __init__(self, records):
         self.table = Table(records)
         self.sets = []
@@ -28,8 +30,8 @@ class Case:
 
 
 def join_pieces(reported, code):
-    # A chain ring is often proposed as several pieces, each held together by a different shared phone, SIM or account.
-    # Reported groups that share any of these are one ring; the joined ring keeps the best of their chances.
+    """A chain ring is often proposed as several pieces, each held together by a different shared phone, SIM or account.
+    Reported groups that share any of these are one ring; the joined ring keeps the best of their chances."""
     reported = sorted(reported, key=lambda x: -len(x[0]))
     top = list(range(len(reported)))
 
@@ -56,8 +58,8 @@ def join_pieces(reported, code):
 
 
 def grow(reported, code, score):
-    # Follows shared phones, SIMs and accounts out from each reported ring, but only into rows that already score at
-    # least as high as the ring's own weakest member, so a chain is followed and an honest neighbour is not.
+    """Follows shared phones, SIMs and accounts out from each reported ring, but only into rows that already score at
+    least as high as the ring's own weakest member, so a chain is followed and an honest neighbour is not."""
     n = len(score)
     by = {k: {} for k in ("device", "sim", "account")}
     for k, v in by.items():
@@ -78,7 +80,7 @@ def grow(reported, code, score):
 
 
 def recover(sets, facts, match, score, rings):
-    # Revisit larger, geographically dispersed device groups with strong unassigned row support.
+    """Revisit larger, geographically dispersed device groups with strong unassigned row support."""
     names = feature_names()
     full = ((facts[:, names.index("device_top")] == 1) & (facts[:, names.index("device_outside")] == 0)
             & (facts[:, names.index("size")] >= 8) & (facts[:, names.index("pin_top")] <= 0.5))
@@ -104,8 +106,8 @@ def recover(sets, facts, match, score, rings):
 
 
 def judge(case, heads):
-    # Scores every candidate, keeps the best of each overlapping pile, reports as many as are worth reporting, then
-    # scores each application. Returns (fraud score per row, list of rings, chance each ring is right).
+    """Scores every candidate, keeps the best of each overlapping pile, reports as many as are worth reporting, then
+    scores each application. Returns (fraud score per row, list of rings, chance each ring is right)."""
     n = case.table.n if hasattr(case, "table") else len(case.context[0])
     if not len(case.sets):
         return np.zeros(n), [], []
@@ -124,7 +126,8 @@ def judge(case, heads):
     tie = (np.argsort(np.argsort(tie, kind="stable"), kind="stable") + 1) / (n + 1)
     score = np.clip(rows * 0.9998 + tie * 1e-4, 0, 1)
     # Files saved by train.py keep no table, so grow and join_pieces only run on a live file (run.py, the lab, the test
-    # set report). Numbers from cv.py and evaluate.py, which score saved files, are therefore without these two steps.
+    # set report, compare.py, replay.py and the five styles in evaluate.py). Cross-validation (cv.py) and the left-out
+    # families in evaluate.py score saved files, so their numbers are without these two steps.
     if hasattr(case, "table"):
         reported = join_pieces(grow(reported, case.table.code, np.round(score, 9)), case.table.code)
     reported.extend((c, float(match[i])) for i, c in recover(
@@ -133,10 +136,12 @@ def judge(case, heads):
 
 
 def load_heads(path=MODEL):
+    """Loads the shipped model, or another one saved in the same format."""
     return trees.load(path, feature_names(), ROW_NAMES)
 
 
 def detect(records, heads=None):
+    """Runs everything on a list of records. Returns the case, a score per row, the rings and the chance of each."""
     heads = heads or load_heads()
     case = Case(records)
     return (case,) + judge(case, heads)

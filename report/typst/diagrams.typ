@@ -42,7 +42,7 @@
     model-box((3, 2), wtitle[Mixed model][trained on all 680 files], name: <mix>, w: 3.4cm),
     edge(<lab>, <home>, "-|>"),
     edge(<lab>, <mix>, "-|>"),
-    data-box((3, 1), title[models/heads.json][both models as plain tree tables, 2.8 MB], name: <json>, w: 3.4cm),
+    data-box((3, 1), title[models/heads.json][both models as plain tree tables, about 11 MB], name: <json>, w: 3.4cm),
     edge(<home>, <json>, "-|>"),
     edge(<mix>, <json>, "-|>"),
   )

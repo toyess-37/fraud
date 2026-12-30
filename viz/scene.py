@@ -1,3 +1,5 @@
+"""Lays out one file as a picture: who shares what, which rows are rings, what was reported."""
+
 import time
 from collections import Counter, defaultdict
 

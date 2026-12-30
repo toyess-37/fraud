@@ -1,3 +1,5 @@
+"""Tests on the five unseen styles and on attack families left out of training (report/results.json)."""
+
 import os
 
 for v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
@@ -12,11 +14,11 @@ from pathlib import Path
 import numpy as np
 
 import rivals
-from rings.detect import judge, load_heads
+from rings.detect import Case, judge, load_heads
 from score import contest_score
 from sim.crews import FAMILIES
 from sim.strangers import STYLES
-from train import CACHE, fit, load, portable, prepare_all, store
+from train import CACHE, fit, load, portable, prepare_all
 
 OUT = Path("report/results.json")
 
@@ -37,39 +39,49 @@ def per_family(score, rings, case):
     return out
 
 
-def total(cases, heads):
-    scores, fam = [], defaultdict(lambda: np.zeros(4))
-    for c in cases:
-        s, rings, _ = judge(c, heads)
-        scores.append(contest_score(s, rings, c.truth))
-        for k, v in per_family(s, rings, c).items():
+def marks(case, heads):
+    # One file's contest score, and its catch per attack family.
+    s, rings, _ = judge(case, heads)
+    return contest_score(s, rings, case.truth), dict(per_family(s, rings, case))
+
+
+def average(files):
+    scores, fam = [f[0] for f in files], defaultdict(lambda: np.zeros(4))
+    for _, families in files:
+        for k, v in families.items():
             fam[k] += v
     mean = {k: round(float(np.mean([x[k] for x in scores])), 3) for k in scores[0]}
     return mean, {k: dict(rows_caught=round(v[0] / v[1], 3), rings_found=round(v[2] / v[3], 3), rings=int(v[3]))
                   for k, v in sorted(fam.items())}
 
 
+def total(cases, heads):
+    return average([marks(c, heads) for c in cases])
+
+
 def stranger(job):
+    # Scored live, not from a saved file, so the whole detector runs: a saved file cannot grow or join pieces of a chain.
     style, seed = job
-    path = CACHE / ("stranger-%s-%d.pkl" % (style, seed))
     records, rings, family = STYLES[style](seed)
-    if not path.exists():
-        store(records, rings, family, path)
+    case = Case(records)
+    case.truth = np.array([rings.get(i, "") for i in case.table.ids])
+    case.family = np.array([family.get(i, "") for i in case.table.ids])
+    ours = marks(case, load_heads())
     beaten = {}
     for name in rivals.RIVALS:
         table, s, found = rivals.run(name, records)
         beaten[name] = contest_score(s, found, np.array([rings.get(i, "") for i in table.ids]))["score"]
-    return path, beaten
+    return ours, beaten
 
 
-def unseen_styles(heads, seeds):
+def unseen_styles(seeds):
     jobs = [(s, 40 + k) for s in STYLES for k in range(seeds)]
     with ProcessPoolExecutor(5) as pool:
         done = list(pool.map(stranger, jobs))
     out = {}
     for s in STYLES:
         mine = [d for j, d in zip(jobs, done) if j[0] == s]
-        mean, fam = total(load([p for p, _ in mine]), heads)
+        mean, fam = average([m for m, _ in mine])
         out[s] = dict(ours=mean, families=fam,
                       rivals={r: round(float(np.mean([b[r] for _, b in mine])), 1) for r in rivals.RIVALS})
     return out
@@ -102,7 +114,7 @@ def main():
     CACHE.mkdir(parents=True, exist_ok=True)
     result = json.loads(OUT.read_text()) if OUT.exists() else {}
     if a.only != "left_out":
-        result["unseen_styles"] = unseen_styles(load_heads(), a.seeds)
+        result["unseen_styles"] = unseen_styles(a.seeds)
     if a.only != "unseen":
         result["left_out"] = left_out(a.worlds)
     OUT.write_text(json.dumps(result, indent=1))

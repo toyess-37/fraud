@@ -1,3 +1,5 @@
+"""Makes the submitted test set in testcases/."""
+
 import argparse
 from pathlib import Path
 

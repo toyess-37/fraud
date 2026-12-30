@@ -1,56 +1,77 @@
 # One Person, Many Phones
 
-PS-02, Build for Billions. Team: (name) - Team ID: TB-___
+PS-02, Build for Billions. Team claudemaxxers (TB-102): Chinmay Pankaj Torvi, Himanshu, Taes Padhihary
 
 Finds groups of loan applications that are really one person or one crew, and leaves alone the families, shops and
 co-workers who share phones and banks for ordinary reasons.
+
+| Tested on | This detector | Starter-kit baseline |
+| --- | --- | --- |
+| 15 files of three types locked away before training, run once at the end | **99.3** | not run |
+| Our own submitted test set | **97.7** | 9.1 |
+| Five styles from a separate generator (they guided our fixes, so not a blind test) | **93.3** | 37.9 |
+
+Scores are out of 100, by the contest's formula. The weakest case is honest shops that serve many villages: 75. All
+results, including what we miss, are in [report/RESULTS.md](report/RESULTS.md).
+
+![The ring view: nine applications that look like one person](report/ringview.png)
+
+Read more: [memo](report/memo.pdf), [slides](report/deck.pdf), [assumptions and sources](report/ASSUMPTIONS.md).
 
 ## Run
 
 ```bash
 pip install -r requirements.txt
 python run.py --input applications.csv --output scores.csv
-python ringview.py --input applications.csv --output ringview.html     # analyst's one-screen view
-python lab.py                                                           # the lab, see below
 ```
 
-`lab.py` opens a page at http://127.0.0.1:8765 that only this machine can reach. Change the honest crowd (families,
-returning customers, shops, workplaces, passed-on SIMs) and the crews, make a file, and the real detector runs on it.
-The page draws everyone who shares a phone, SIM or account, marks the rings it reported and the ones it missed, and
-lets you read any cluster row by row. It also takes your own `applications.csv`, with `labels.csv` if you have it.
-Every run stays in a strip at the bottom so settings can be compared. The Model menu runs the shipped average, either of its two models alone, or any other model file saved in `models/` by `train.py`. The id format (16, 12 or 32 hex characters, 12 digits, tagged) can be changed too. To see another detector entirely, give its `scores.csv` (application_id, fraud_score, ring_id) with the applications file and the lab draws its answers instead of ours. It needs nothing beyond `requirements.txt`.
+`scores.csv` has one row per application:
 
-A 5,000-row file takes 15 to 45 seconds on a laptop, depending on what else it is doing. Our latency budget is two minutes per decision: up to one
-minute waiting for the next pass, then the pass itself. That is a design target worked out from the run time, not a
-measured service. This is a batch tool; how it does on applications as they arrive is in `report/RESULTS.md`.
+| Column | Meaning |
+| --- | --- |
+| `application_id` | copied from the input |
+| `fraud_score` | 0 to 1, higher is more suspicious. Use it to rank applications; it is not a probability |
+| `ring_id` | `G001`, `G002` and so on for members of a suspected ring, otherwise empty |
+
+A 5,000-row file takes 15 to 45 seconds on a laptop. Our latency budget is two minutes per decision: up to one minute
+waiting for the next pass, then the pass itself. That is a design target worked out from the run time, not a measured
+service.
+
+Two pages for people:
+
+```bash
+python ringview.py --input applications.csv --output ringview.html     # one card per ring, for an analyst
+python lab.py                                                           # the lab, at http://127.0.0.1:8765
+```
+
+## The lab
+
+Change the world the detector works in and see what it catches. Only your own machine can reach the page.
+
+- **Make a file:** set the honest crowd (families, shops, workplaces), the crews and the id format, then press Run.
+- **See the result:** everyone who shares a phone, SIM or account is drawn, with the rings it reported and the ones it
+  missed. Click a cluster to read its rows.
+- **Compare runs:** each run stays in a strip at the bottom. The Model menu switches between the shipped average, either
+  of its two models, and any other model in `models/`.
+- **Bring your own:** open an `applications.csv` (with `labels.csv` if you have it), or another detector's `scores.csv`
+  to see its answers drawn the same way.
 
 ## How it works
 
-1. The file is its own yardstick. Two applications are compared on time, name, birth date, pin, branch, amount and
-   ids. "How alike" is written in bits: how rarely does a random pair in this same file look this alike?
-2. Rings are found like objects in a picture. The contest accepts a ring at Jaccard 0.5, which is how object
-   detectors are judged. So about 6,000 overlapping groups are proposed, scored, and thinned to the best of each pile.
-3. Innocent look-alikes are part of training. Families, returning customers, form-filling shops and co-workers are
-   in every mix, and they overlap.
-4. Trained on habits, not on attacks, by two teachers. Each of our 500 training files has a different honest crowd,
-   and rings drawn from a grammar of how a crew treats each thing it cannot hide. A second model also learns from 180
-   files of ChatGPT's generator, and the shipped model averages the two. A model learns the habits of whoever wrote its
-   files: ChatGPT's generator never puts an honest shared phone across several pin codes, or an account in two
-   people's names, so a model trained on it took both as proof of a ring. `sim/counter.py` adds such honest groups to
-   its training files; scoring files are never changed.
-5. Report a ring only if it is worth it. One more ring helps the score only while its chance of being right is above
-   P*M/(M+n+1), where P is the precision so far, n the rings already reported and M the rings expected. In practice we
-   try every cut-off and take the best.
-6. A second look at shared phones. A group of strangers on one phone often scores too low as a ring even when
-   each member scores high on their own. After the rings are chosen, `recover` in `rings/detect.py` adds such a group
-   when it is complete, has 8 or more members, spreads over several pin codes, and 80% of its members are in the top
-   2% of unassigned rows. This rule was proposed by ChatGPT and checked by us on the same files with and without it:
-   +4.5 points on 20 files of its benchmark and +2.0 on 12 file types of its other generator, unchanged on our own
-   styles, test set and the organisers' sample. It costs 5 points in files where honest shops serve customers from
-   many pin codes, because such a shop is then built exactly like a ring.
-7. Pieces of one chain are one ring. A long chain, where each member shares one id with the next, is often proposed
-   as several pieces. Each reported ring is followed along shared phones, SIMs and accounts into rows already scoring
-   at least as high as its weakest member, and reported groups that then share an id are joined.
+1. **Compare.** Each pair of applications is scored by how rarely a random pair in the same file looks this alike.
+2. **Propose.** About 6,000 overlapping groups that might be rings.
+3. **Judge.** Small tree models score 79 facts about each group. The shipped model averages two: one trained on our 500
+   simulated files, one also on 180 files from a generator ChatGPT wrote.
+4. **Report.** Keep the best of each overlapping pile, and report rings only while one more is expected to raise the
+   score.
+5. **Repair.** Join the pieces of long chains, and add complete groups of strangers on one phone that narrowly missed.
+
+Families, returning customers, form-filling shops and co-workers are part of the training files, so sharing alone is not
+treated as fraud. The [memo](report/memo.pdf) explains each step, with the formulas and the tests behind them.
+
+ChatGPT proposed the shared-phone rule in step 5 (`recover` in `rings/detect.py`). With it, scores rose 4.5 points on 20
+files of its benchmark and 2.0 on 12 file types of its other generator, and did not change on our own styles, our test
+set or the organisers' sample. It costs 5 points where honest shops serve customers from many pin codes.
 
 ## When are two things the same?
 
@@ -70,7 +91,7 @@ scored. Splitting one ring into two halves, which the metric would count twice.
 
 | Path | What it is |
 | --- | --- |
-| `rings/` | the detector: `evidence`, `propose`, `describe`, `decide`, `explain`; `tidy` patches blank or unreadable fields so one bad row cannot stop a file |
+| `run.py`, `rings/` | the entry point and the detector: `evidence`, `propose`, `describe`, `decide`, `detect`, `explain`; `tidy` patches blank or unreadable fields so one bad row cannot stop a file |
 | `sim/world.py`, `sim/crews.py` | honest crowd and ring grammar |
 | `sim/strangers.py` | test files in other styles, never used for training |
 | `sim/chatgpt_suite.py` | ChatGPT's generator, unchanged; three of its file types are locked as a final test |
@@ -100,6 +121,7 @@ and Sunter, 1969), domain randomisation (Tobin and others, 2017), F1 thresholds 
 
 ## Tools and licences
 
-numpy and scipy (BSD) at run time, scikit-learn (BSD) for training. No public dataset and no pretrained model. AI tools:
-Claude Code for research, code and drafting. ChatGPT for reviews, a test generator (`sim/chatgpt_suite.py`, used
-unchanged) and the `recover` rule above. Every number we quote was measured by our own scripts.
+This project is under the [MIT licence](LICENSE). It uses numpy and scipy (BSD) at run time and scikit-learn (BSD) for
+training. No public dataset and no pretrained model. AI tools: Claude Code for research, code and drafting. ChatGPT for
+reviews, a test generator (`sim/chatgpt_suite.py`, used unchanged) and the `recover` rule above. Every number we quote
+was measured by our own scripts.

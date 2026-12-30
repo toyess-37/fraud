@@ -63,6 +63,8 @@ const word = {device:["Same phone","phone"], sim:["Same SIM","SIM"], account:["S
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const rupees = n => "₹" + n.toLocaleString("en-IN");
 const el = id => document.getElementById(id);
+// The model is never certain, so neither end of the scale is shown as certain.
+const pct = c => c > 0.99 ? "over 99%" : c < 0.01 ? "under 1%" : Math.round(c * 100) + "%";
 
 function picture(g) {
   const n = g.rows.length, W = 1040, pad = 34, gap = (W - 2 * pad) / Math.max(1, n - 1);
@@ -96,7 +98,7 @@ function show(k) {
   const kinds = [...new Set(g.shared.map(s => s.kind))];
   const c = g.chance, act = c >= 0.5 ? ["hold", "Hold payout and review"] : c >= 0.2 ? ["", "Review before paying out"] : ["", "Probably innocent: spot check only"];
   el("main").innerHTML = `<p class="id">Group ${k + 1} of ${data.rings.length}</p><h1>${esc(g.headline)}</h1><p class="sub">${esc(g.sub)}</p>
-  <ul class="facts"><li class="act ${act[0]}">${act[1]}</li><li><b>${Math.round(c * 100)}%</b> chance this is one group</li><li><b>${rupees(g.asked)}</b> requested in total</li><li>all within <b>${esc(g.span)}</b></li></ul>
+  <ul class="facts"><li class="act ${act[0]}">${act[1]}</li><li><b>${pct(c)}</b> chance this is one group</li><li><b>${rupees(g.asked)}</b> requested in total</li><li>all within <b>${esc(g.span)}</b></li></ul>
   <section class="card"><h2>What they share</h2><div class="legend">${kinds.map(x => `<span><i style="background:var(--${x})"></i>${word[x][1]}</span>`).join("")}${g.common.length ? `<span><i style="background:var(--habit)"></i>other details in common</span>` : ""}</div>${picture(g)}</section>
   <section class="card"><h2>Could this be innocent?</h2><div class="alibi">${g.alibis.map(a => `<span class="${a.fits ? "yes" : "no"}">${a.fits ? "✓" : "✕"}</span><span>${esc(a.story)}</span><span>${a.fits ? "possible, check before acting" : "no: " + esc(a.why)}</span>`).join("")}</div></section>
   <section class="card"><h2>The applications</h2><div class="scroll"><table><tr><th>Applied</th><th>Name</th><th>Born</th><th>Pin code</th><th>Bank branch</th><th>Amount</th></tr>${g.rows.map(r => `<tr><td>${esc(r.at)}</td><td>${esc(r.name)}</td><td>${esc(r.dob)}</td><td>${esc(r.pin)}</td><td>${esc(r.branch)}</td><td>${rupees(r.amount)}</td></tr>`).join("")}</table></div></section>`;
@@ -109,9 +111,11 @@ function show(k) {
 }
 el("count").textContent = `${data.rings.length} groups in ${data.total.toLocaleString("en-IN")} applications, largest first`;
 el("file").textContent = `${data.rings.length} suspected groups`;
-const pill = c => `<span class="pill ${c >= 0.5 ? "hi" : c >= 0.2 ? "mid" : "lo"}">${Math.round(c * 100)}%</span>`;
+const pill = c => `<span class="pill ${c >= 0.5 ? "hi" : c >= 0.2 ? "mid" : "lo"}">${pct(c)}</span>`;
 el("list").innerHTML = data.rings.map((g, i) => `<button onclick="show(${i})"><span>${esc(g.headline)}</span>${pill(g.chance)}<small>${rupees(g.asked)}, ${esc(g.span)}</small></button>`).join("");
-if (data.rings.length) show(0); else el("main").innerHTML = "<h1>No groups found</h1>";
+// Open on a ring that looks like one person applying again and again: it is the easiest kind to read.
+const first = data.rings.findIndex(g => g.people === 1 && g.chance >= 0.5);
+if (data.rings.length) show(Math.max(0, first)); else el("main").innerHTML = "<h1>No groups found</h1>";
 </script>
 </body>
 </html>

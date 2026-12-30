@@ -4,7 +4,8 @@
 rings. Sources for the numbers are in `report/ASSUMPTIONS.md`.
 
 The honest crowd shares things too: families on one phone, returning customers, nine shops that fill forms for walk-in
-customers, five workplaces that bank at one branch, and a few reissued SIMs. A detector that flags every shared phone
+customers, five workplaces that bank at one branch, and a few SIMs passed on to
+someone else. A detector that flags every shared phone
 will flag these people first.
 
 Attack family: reset farm (one operator wipes the phone and buys a new SIM each time; only the retyped name, birth date and place remain)

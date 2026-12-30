@@ -1,3 +1,5 @@
+"""Patches blank or unreadable fields so that one bad row cannot stop a file."""
+
 import datetime as dt
 import sys
 
@@ -38,6 +40,7 @@ def date_of(r):
 
 
 def tidy(records):
+    """Returns the records with unreadable fields patched, and says on stderr what was changed."""
     missing = [c for c in COLUMNS if records and c not in records[0]]
     if "application_id" in missing:
         raise ValueError("the file has no application_id column")

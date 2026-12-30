@@ -1,3 +1,5 @@
+"""Reads and runs the saved tree models with numpy alone."""
+
 import json
 
 import numpy as np
@@ -7,6 +9,7 @@ import numpy as np
 
 
 class Forest:
+    """One boosted-tree model held as plain arrays."""
     def __init__(self, data):
         self.base, self.kind = data["base"], data["kind"]
         self.trees = [{k: np.array(v) for k, v in t.items()} for t in data["trees"]]
@@ -28,6 +31,7 @@ class Forest:
 
 
 def export(model):
+    """Turns a fitted scikit-learn model into plain numbers."""
     trees = []
     for (p,) in model._predictors:
         nd = p.nodes
@@ -40,7 +44,8 @@ def export(model):
 
 
 class Average:
-    # Two models trained on different simulated worlds, each with blind spots of its own; their chances are averaged.
+    """Two models trained on different simulated worlds, each with blind spots of its own; their chances are averaged.
+    """
     def __init__(self, forests):
         self.forests = forests
 
@@ -49,12 +54,13 @@ class Average:
 
 
 def save(path, heads, facts, row_facts, made):
+    """Writes the models with the names of the facts they expect."""
     with open(path, "w") as f:
         json.dump(dict(made=made, facts=facts, row_facts=row_facts, heads=heads), f, separators=(",", ":"))
 
 
 def load(path, facts, row_facts):
-    # A model read against the wrong columns still returns numbers, so the column names travel with it.
+    """A model read against the wrong columns still returns numbers, so the column names travel with it."""
     with open(path) as f:
         saved = json.load(f)
     if saved.get("facts") != list(facts) or saved.get("row_facts") != list(row_facts):

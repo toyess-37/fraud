@@ -1,3 +1,5 @@
+"""Five-fold cross-validation, split by whole file type (report/cv.json)."""
+
 import os
 
 for v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):

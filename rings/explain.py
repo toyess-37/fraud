@@ -1,3 +1,5 @@
+"""Writes each ring's plain-language story and checks the innocent explanations."""
+
 from collections import Counter
 from difflib import SequenceMatcher
 
@@ -10,6 +12,7 @@ PLAIN = {"device": ("phone", "phones"), "sim": ("SIM", "SIMs"), "account": ("ban
 
 
 def span_text(minutes):
+    """A length of time in words."""
     if minutes < 90:
         return "%d minutes" % max(1, round(minutes))
     if minutes < 48 * 60:
@@ -18,12 +21,13 @@ def span_text(minutes):
 
 
 def join(parts):
+    """A list in words: "a, b and c"."""
     return parts[0] if len(parts) == 1 else ", ".join(parts[:-1]) + " and " + parts[-1]
 
 
 def people_inside(t, c):
-    # Across a whole file, two people who share 1 January as a birth date are probably two people. Inside a group that
-    # is already suspicious they are probably one, so the story counts people with a looser rule than the detector.
+    """Across a whole file, two people who share 1 January as a birth date are probably two people. Inside a group that
+    is already suspicious they are probably one, so the story counts people with a looser rule than the detector."""
     spelled = [" ".join(sorted(t.words[r])) for r in c]
     who = list(range(len(c)))
     for i in range(len(c)):
@@ -36,8 +40,8 @@ def people_inside(t, c):
 
 
 def ring_story(case, members, chance, name):
-    # The facts behind one cluster in plain words. These sentences restate what the model was given; they are read off
-    # the data by rule, and do not claim to be the model's inner reasoning.
+    """The facts behind one cluster in plain words. These sentences restate what the model was given; they are read off
+    the data by rule, and do not claim to be the model's inner reasoning."""
     t = case.table
     c = np.array(sorted(members, key=lambda r: t.t[r]))
     n, m = t.n, len(c)

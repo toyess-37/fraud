@@ -128,7 +128,8 @@
   // ---------------- figures ----------------
   show figure: set block(above: 1.4em, below: 1.4em)
   show figure.where(kind: table): set figure.caption(position: top)
-  show figure.caption: it => block(inset: (x: 1.5em))[
+  // sticky, so that a caption above a table never stays behind on the previous page
+  show figure.caption: it => block(inset: (x: 1.5em), sticky: it.kind == table)[
     #set par(justify: false)
     #text(size: 0.85em, weight: "bold", fill: primary)[
       #if it.kind == table { "Table" } else { "Figure" }
@@ -144,9 +145,11 @@
     fill: (x, y) => if y == 0 { primary } else if calc.even(y) { soft },
     stroke: (x, y) => if y > 0 { (bottom: 0.4pt + luma(230)) },
   )
+  show table.cell: set block(breakable: false)
   show table.cell.where(y: 0): set text(fill: white, weight: "bold", size: 0.95em)
   // rounded card around every table
-  show table: it => box(radius: 6pt, clip: true, stroke: 0.6pt + primary.lighten(70%))[#it]
+  // a block, not a box, so that a long table can continue on the next page
+  show table: it => block(radius: 6pt, clip: true, stroke: 0.6pt + primary.lighten(70%))[#it]
 
   // ---------------- code ----------------
   // code block with a small language tab on top

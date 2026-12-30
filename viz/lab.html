@@ -436,7 +436,7 @@ function drawPanel() {
       const tag = r.ok ? `<span class="tag good">right</span>` : r.jaccard > 0 ? `<span class="tag part">overlaps ${pct(r.jaccard)}</span>` : `<span class="tag bad">not a ring</span>`;
       return `<div class="item${selected && selected.kind === "r" && selected.id === r.id ? " on" : ""}" data-k="r" data-id="${r.id}">
         <span class="sw" style="background:${r.ok || r.jaccard ? famColor(fam) : HONEST}"></span><b>${r.id}</b>
-        <span>${r.size} rows <small>${Math.round(r.chance * 100)}% sure</small></span>${tag}</div>`;
+        <span>${r.size} rows <small>${r.chance > 0.99 ? "over 99" : r.chance < 0.01 ? "under 1" : Math.round(r.chance * 100)}% sure</small></span>${tag}</div>`;
     }).join("") : `<p class="empty-side">The detector reported no rings in this file.</p>`;
     const r = selected && selected.kind === "r" && S.reported.find(x => x.id === selected.id);
     if (r) html = card(r.headline, r.sub, r.members) + html;

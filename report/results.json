@@ -87,15 +87,15 @@
   },
   "chained": {
    "ours": {
-    "score": 79.367,
+    "score": 81.043,
     "recall": 0.979,
-    "ring_precision": 0.592,
-    "ring_recall": 0.625
+    "ring_precision": 0.674,
+    "ring_recall": 0.609
    },
    "families": {
     "chain": {
      "rows_caught": 0.988,
-     "rings_found": 0.833,
+     "rings_found": 0.812,
      "rings": 48
     },
     "slow mule pool": {
@@ -112,15 +112,15 @@
   },
   "cloned": {
    "ours": {
-    "score": 100.0,
+    "score": 99.107,
     "recall": 1.0,
     "ring_precision": 1.0,
-    "ring_recall": 1.0
+    "ring_recall": 0.964
    },
    "families": {
     "cafe cover": {
      "rows_caught": 1.0,
-     "rings_found": 1.0,
+     "rings_found": 0.917,
      "rings": 24
     },
     "cloned fingerprint": {

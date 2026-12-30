@@ -5,3 +5,4 @@ __pycache__/
 notes/
 blind/
 .claude/
+report/typst/*.pdf

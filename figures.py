@@ -1,3 +1,5 @@
+"""Computes the network pictures used in the memo and the deck."""
+
 import json
 from pathlib import Path
 

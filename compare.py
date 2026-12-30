@@ -1,3 +1,5 @@
+"""Compares saved models on files none of them trained on, and runs the locked test."""
+
 import os
 
 for v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):

@@ -1,9 +1,22 @@
+"""Writes report/RESULTS.md from the saved measurements."""
+
 import json
 from pathlib import Path
 
 # Turns the saved measurements into report/RESULTS.md, so no number in it is typed by hand.
 
 R = Path("report")
+
+# The saved measurements keep the names used when they were made; the page uses the memo's names.
+NAMES = {
+    "ours only": "Home", "shipped average": "Average (shipped)", "ours and outside": "Mixed",
+    "benchmark, seeds 940-959": "Independent benchmark, seeds 940-959",
+    "my styles, seeds 64-67": "Five styles, seeds 64-67",
+    "ChatGPT suite, 12 unlocked types x2": "Outside generator, 12 open types x2",
+    "small organiser-like rings": "Tiny rings of 3 to 5", "honest dispersed shops": "Shops serving many pin codes",
+    "02_low_prevalence": "Low prevalence", "06_households": "Households sharing phones",
+    "09_dense_local_market": "Dense local market",
+}
 
 
 def table(head, rows):
@@ -49,9 +62,9 @@ def replay(d):
 
 def choice(d):
     names = list(next(iter(d.values()))["models"])
-    head = ["Files", "Count"] + ["%s: score (recall + ring precision + ring recall)" % n for n in names]
+    head = ["Files", "Count"] + ["%s: score (recall + ring precision + ring recall)" % NAMES[n] for n in names]
     cell = lambda x: "%.1f (%.1f + %.1f + %.1f)" % (x["score"], x["recall"], x["ring_precision"], x["ring_recall"])
-    return table(head, [[g, v["files"]] + [cell(v["models"][n]) for n in names] for g, v in d.items()])
+    return table(head, [[NAMES[g], v["files"]] + [cell(v["models"][n]) for n in names] for g, v in d.items()])
 
 
 def folds(d):
@@ -59,7 +72,7 @@ def folds(d):
     for name in ("ours only", "ours and outside"):
         for part, label in (("our_files", "our files"), ("outside_files", "outside types never seen")):
             s = [r[name][part]["score"] for r in d]
-            rows.append([name, label, "%.1f" % (sum(s) / len(s)), "%.1f" % min(s)])
+            rows.append([NAMES[name], label, "%.1f" % (sum(s) / len(s)), "%.1f" % min(s)])
     return table(["Trained on", "Scored on", "Mean of 5 folds", "Worst fold"], rows)
 
 
@@ -73,13 +86,14 @@ writes this page.
 ## Which model ships
 
 Five-fold cross-validation, split by whole file type: each fold holds out a fifth of our files and two or three of the
-outside generator's twelve open file types.
+outside generator's twelve open file types. The home model learns from our files only, the mixed model from ours and the
+outside generator's. These files are scored without the final step that joins pieces of a chain.
 
 %s
 
-Head-to-head on files none of the models trained on. "Ours only" learned from our 500 files; "ours and outside" also
+Head-to-head on files none of the models trained on. The home model learned from our 500 files; the mixed model also
 from 180 of the outside generator's files with honest counter-cases added; the shipped model averages the two. The
-outside model alone reports small pieces of long chains and honest shops spread over many pin codes as rings; the
+mixed model alone reports small pieces of long chains and honest shops spread over many pin codes as rings; the
 average keeps most of its gain and less of that cost. Honest shops spread over many pin codes remain our weakest case.
 
 %s
@@ -87,14 +101,15 @@ average keeps most of its gain and less of that cost. Honest shops spread over m
 ## Locked test
 
 Three of the outside generator's fifteen file types were drawn at random before any training and run once, after the
-shipped model was chosen. "Ours only" is shown for reference.
+shipped model was chosen. The home model is shown for reference.
 
 %s
 
 ## Files in styles never used for training
 
 Four files per style. We wrote these styles too, and fixed weaknesses after seeing an earlier batch, so this is a
-development result and not a blind test. The files scored here use new random seeds.
+development result and not a blind test. The files scored here use seeds 40-43 and the
+whole detector. The head-to-head above uses four other files per style, seeds 64-67, so its average differs a little.
 
 %s
 
@@ -104,7 +119,8 @@ development result and not a blind test. The files scored here use new random se
 
 Separate small models, each trained on 20 files holding the other five families and tested on four files holding only
 the sixth. The right half is the same test for a model trained on 20 files covering all six families. The model we ship saw
-500 files with mixed habits, so this table describes the method and not that model.
+500 files with mixed habits, so this table describes the method and not that model. Scored
+without the final step that joins pieces of a chain.
 
 %s
 
@@ -117,7 +133,8 @@ Made by the generator the detector was trained on, so our own score here has a h
 ## Deciding as applications arrive
 
 The same test set, replayed in time order. Each applicant is judged with only earlier applications in view, and stopped
-if they rank in the top 3%% so far.
+if they rank in the top 3%% so far. The first 200 rows are skipped, because there is too little to compare with; three of
+the 150 ring members fall there, which leaves 147.
 
 %s
 

@@ -1,3 +1,5 @@
+"""Replays the test set in order of arrival, to see who would have been stopped at the door (report/replay.json)."""
+
 import os
 
 for v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):

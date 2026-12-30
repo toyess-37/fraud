@@ -1,3 +1,5 @@
+"""Writes the analyst's page: one card per suspected ring, as a single HTML file."""
+
 import argparse
 import json
 from pathlib import Path

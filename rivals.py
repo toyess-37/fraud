@@ -1,3 +1,5 @@
+"""Three simple detectors to compare against, including the starter-kit baseline."""
+
 import numpy as np
 from scipy.sparse import csr_matrix
 from scipy.sparse.csgraph import connected_components

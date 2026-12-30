@@ -1,3 +1,5 @@
+"""The lab's local web server: makes files, runs the detector and serves the page."""
+
 import argparse
 import csv
 import io

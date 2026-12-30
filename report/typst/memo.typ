@@ -3,10 +3,11 @@
 #import "diagrams.typ": trainflow, heads, runflow, key
 
 // fill these in before submitting
-#let team_name = [(team name)]
-#let team_id = [TB-\_\_\_]
-#let members = [(member names)]
-#let repo = "https://github.com/(user)/(repo)"
+#let team_name = [claudemaxxers]
+#let team_id = [TB-102]
+#let members = [Chinmay Pankaj Torvi, Himanshu, Taes Padhihary]
+#let submitted = [31 December 2026]
+#let repo = "https://github.com/toyess-37/fraud"
 
 // a path in the repository, linked to its page on GitHub
 #let src(p) = link(repo + "/blob/main/" + p)[#raw(p)]
@@ -20,7 +21,7 @@
 // ---------------- opening ----------------
 #text(size: 22pt, weight: "bold", fill: rgb("#1a1a1a"))[One Person, Many Phones #h(1fr) #text(size: 13pt, weight: "regular", fill: muted)[PS-02 Memo]]
 #v(-0.4em)
-#text(size: 11pt, fill: muted)[#members #h(0.6em) #text(fill: luma(200))[|] #h(0.6em) Team *#team_name*, #team_id #h(1fr) #datetime.today().display("[day] [month repr:long] [year]")]
+#text(size: 10pt, fill: muted)[#members #h(0.4em) #text(fill: luma(200))[|] #h(0.4em) Team *#team_name*, #team_id #h(1fr) #submitted]
 
 #line(length: 100%, stroke: 3pt + accent-grad)
 #v(0.4em)
@@ -41,7 +42,7 @@
 
 The hard part is not the rings but the honest people who look like them: families on one phone, village shops that fill in forms for their customers, co-workers who bank at one branch. The detector measures every resemblance against the file it is reading, proposes thousands of candidate groups, and uses small tree models to judge which are rings. It was trained only on simulated files, from our own generator and from a second one written independently.
 
-On our submitted test set it scores 97.7 out of 100, where the organisers' starter-kit baseline scores 9.1. On 15 files from file types locked away before training it scores 99.3. Its weakest cases, shops serving many villages and long thin chains, are described in @fails.
+On 15 files from an outside generator, of three types locked away before training and run once at the end, it scores *99.3 out of 100*. On our own submitted test set it scores *97.7*, where the organisers' starter-kit baseline scores 9.1. Its weakest cases, shops serving many villages and long thin chains, are described in @fails.
 
 Code: #link(repo)[#repo.slice(8)]]]
 
@@ -123,8 +124,8 @@ Every test file was made with seeds that no model trained on. Each set answers a
     columns: (1.15fr, 1.5fr, 0.5fr, 1.35fr),
     table.header([Set], [How it was made], [Files], [What it tests]),
     [Submitted test set, #src("testcases/")], [Our generator at default settings, seed 2026, 10 rings and 150 ring members by #src("make_testset.py")], [1], [The contest deliverable],
-    [Five styles], [#src("sim/strangers.py"), a separate generator with different crews and crowds; seeds 64 to 67], [20], [Crews and crowds of kinds we did not train on],
-    [Outside, open types], [The outside generator, its 12 trained types with new seeds], [24], [Outside data of familiar kinds],
+    [Five styles], [#src("sim/strangers.py"), a separate generator with different crews and crowds. Seeds 40 to 43 are compared with the baseline, seeds 64 to 67 between our own models], [20 + 20], [Crews and crowds of kinds we did not train on],
+    [Outside, open types], [The outside generator, the 12 types we trained on, with new seeds], [24], [Outside data of familiar kinds],
     [Outside, locked types], [The outside generator's 3 locked types: low prevalence, households, dense local market], [15], [The final test, run once],
     [Independent benchmark], [A third generator ChatGPT wrote separately as a benchmark; kept outside the repository], [20], [Someone else's idea of a ring],
     [Stress tests], [Our generator with 30 shops serving many pin codes, or with 30 tiny rings of 3 to 5], [8], [Known weak spots],
@@ -132,29 +133,6 @@ Every test file was made with seeds that no model trained on. Each set answers a
   ),
   caption: [Test files. All are rebuilt from seeds by #src("evaluate.py") and #src("compare.py").],
 )
-
-= What is in the repository <repo>
-
-#block(breakable: false, figure(
-  table(
-    columns: (1.05fr, 2.4fr),
-    table.header([Path], [What it does]),
-    [#src("run.py")], [The entry point: reads an applications file, writes a score and ring id per row],
-    [#src("rings/")], [The detector. `data` reads and cleans the file, `evidence` compares rows in bits, `propose` builds candidate groups, `describe` writes the 79 facts per group, `decide` picks the rings and scores rows, `detect` runs the whole chain and the repairs, `trees` reads the saved models with numpy, `explain` writes each ring's sentence],
-    [#src("models/heads.json")], [The two trained models as plain tables of tree splits],
-    [#src("sim/")], [The generators: `world` (honest crowd), `crews` (attack families), `people` (names and places), `strangers` (the five test styles), `chatgpt_suite` (outside generator), `counter` (honest counter-cases), `files` (writes the CSVs)],
-    [#src("train.py")], [Makes the training files and fits both models],
-    [#src("cv.py"), #src("compare.py")], [Five-fold cross-validation by file type; head-to-head of models and the locked test],
-    [#src("evaluate.py"), #src("replay.py")], [The five styles, the left-out families and scoring in order of arrival],
-    [#src("rivals.py"), #src("testset_report.py")], [Simple detectors to compare against, and the test set scored by each],
-    [#src("score.py")], [The contest's scoring formula],
-    [#src("tables.py")], [Writes every result into #src("report/RESULTS.md")],
-    [#src("ringview.py")], [Writes the one-page analyst view of a file's rings],
-    [#src("lab.py"), #src("viz/")], [The lab: a local page for tuning the generator and watching the detector (@lab)],
-    [#src("figures.py")], [Computes the network pictures in this memo and the deck],
-  ),
-  caption: [Files and what they do. `requirements.txt` is for running the detector; `requirements-train.txt` adds scikit-learn for training.],
-))
 
 = How it works <method>
 
@@ -232,14 +210,14 @@ Every number here was produced by the scripts named in @data and collected in #s
       ([Textbook], 96.3, 89.5),
       ([Crowded], 92.1, 20.4),
       ([Quiet], 97.8, 0.0),
-      ([Chained], 79.4, 75.8),
-      ([Cloned], 100.0, 3.6),
+      ([Chained], 81.0, 75.8),
+      ([Cloned], 99.1, 3.6),
     ), width: 4.6cm, size: 8pt),
-    caption: [The five styles, four files each.],
+    caption: [The five styles, four files each (seeds 40 to 43).],
   ),
   [
     #v(0.6em)
-    On the five styles from a separate generator, the baseline only copes when rings look like the textbook. Crowded files bury it in honest sharing, quiet rings share nothing a fixed rule can see, and cloned device ids make every phone look shared. We fixed weaknesses after seeing an earlier batch of these styles, so this is a development result, not a blind one.
+    On the five styles from a separate generator, the baseline only copes when rings look like the textbook. Crowded files bury it in honest sharing, quiet rings share nothing a fixed rule can see, and cloned device ids make every phone look shared. We fixed weaknesses after seeing an earlier batch of these styles, so this is a development result, not a blind one. The average here is 93.3; on the four other files per style in @models it is 94.5.
   ],
 )
 
@@ -251,13 +229,13 @@ Cross-validation was split by whole file type, never by row or file, so a model 
   table(
     columns: (1fr, 1.2fr, auto, auto),
     align: (left, left, right, right),
-    table.header([Trained on], [Scored on], [Mean of 5 folds], [Worst fold]),
-    [Our files], [our files], [91.8], [90.3],
-    [Our files], [outside types never seen], [90.1], [84.6],
-    [Ours and outside], [our files], [91.4], [89.5],
-    [Ours and outside], [outside types never seen], [95.5], [89.7],
+    table.header([Model], [Scored on], [Mean of 5 folds], [Worst fold]),
+    [Home (our files only)], [our files], [91.8], [90.3],
+    [Home (our files only)], [outside types never seen], [90.1], [84.6],
+    [Mixed (ours and outside)], [our files], [91.4], [89.5],
+    [Mixed (ours and outside)], [outside types never seen], [95.5], [89.7],
   ),
-  caption: [Outside files add 5 points on unseen outside types and cost 0.4 on ours.],
+  caption: [Outside files add 5 points on unseen outside types and cost 0.4 on ours. Scored without joining chain pieces.],
 )
 
 #figure(
@@ -272,13 +250,13 @@ Cross-validation was split by whole file type, never by row or file, so a model 
     [Shops serving many pin codes], [4], [80.1], [*75.1*], [74.8],
   ),
   caption: [Head-to-head. The average is never the worst and is best or close on outside data.],
-)
+) <models>
 
 The three outside file types locked before training were run once, after this choice: 100.0 on low prevalence, 99.6 on households sharing phones (with no false rings) and 98.3 on a dense local market, 99.3 overall. The home model alone scores 97.5 on the same files.
 
 == Harder tests
 
-*A family never seen.* The brief asks for this test. Small models were trained on 20 files with five families and tested on four files of the sixth.
+*A family never seen.* The brief asks for this test. Small models were trained on 20 files with five families and tested on four files of the sixth, without the step that joins pieces of a chain.
 
 #figure(
   table(
@@ -295,7 +273,7 @@ The three outside file types locked before training were run once, after this ch
   caption: [An unseen family is still caught row by row; drawing its rings correctly is what suffers.],
 )
 
-*Deciding as applications arrive.* We replayed the test set in time order, judging each applicant with only earlier rows in view and stopping anyone in the top 3% so far.
+*Deciding as applications arrive.* We replayed the test set in time order, judging each applicant with only earlier rows in view and stopping anyone in the top 3% so far. The first 200 rows are skipped, since there is too little to compare with, which leaves 147 of the 150 ring members.
 
 #grid(
   columns: (1.2fr, 1fr),
@@ -317,7 +295,7 @@ The three outside file types locked before training were run once, after this ch
     columns: (0.9fr, 1.6fr, 1fr),
     table.header([Case], [Why it fails], [How badly]),
     [Shops serving many villages], [A shop's phone used by customers from a dozen pin codes is built exactly like a ring of strangers on one phone. No rule separates them; we can only choose how many to report.], [Score 75 with 30 such shops per file; ring precision falls to 10%],
-    [Long, thin chains], [When each member shares one id with the next and nothing is used three times, rings are proposed in pieces. Joining pieces helps, but pieces linked only through low-scoring rows stay apart.], [79 on chained files, ring recall 62%],
+    [Long, thin chains], [When each member shares one id with the next and nothing is used three times, rings are proposed in pieces. Joining pieces raises ring precision there from 59% to 67%, though it can also merge two real rings; pieces linked only through low-scoring rows stay apart.], [81 on chained files, ring recall 61%],
     [Unseen families], [Rows are caught, but rings are split or merged.], [15 to 22 of 52 rings found for relay, shop cover, slow drip],
     [First arrivals], [Nothing to compare with yet.], [19% of each ring's first three members stopped],
     [Rings with no shared trace], [A slow pool of strangers paid into a few accounts over months shares nothing else visible. We chose not to force such groups together.], [0 of 16 found],
@@ -339,28 +317,28 @@ The page is honest about its doubts. The one false ring on our test set, G011, i
 
 == The lab <lab>
 
-`python lab.py` opens a page at `http://127.0.0.1:8765`, served by Python's standard library and reachable only from the same machine. It needs nothing beyond `requirements.txt`. Its purpose is to let anyone, including a team writing another generator, change the world the detector works in and see what changes in its behaviour.
+`python lab.py` opens a page at `http://127.0.0.1:8765`, served by Python's standard library and reachable only from the same machine. It lets anyone, including a team writing another generator, change the world the detector works in and see how it copes.
 
-*How to use it.* Choose a starting point, move the sliders, edit the list of crews, and press Run. The lab makes a file with the generator, runs the real detector on it (25 to 60 seconds for 3,000 to 5,000 rows) and draws everyone who shares a phone, SIM or account with someone. Circles mark the rings the detector reported, solid if right and dashed if wrong; dotted red outlines mark real rings it missed. Zoom and pan, hover for a row's details, and click any cluster to read its rows with the shared values marked. The colouring switches between what really happened, the detector's score, and why people share (family, returning customer, shop, workplace, passed-on SIM, ring). Every run is kept in a strip at the bottom with its score, so settings can be compared. The lab also accepts your own `applications.csv`, with `labels.csv` if you have it. A menu chooses the model: the shipped average, either of its two models alone, or any other model file in `models/`. Another team can also load its own detector's `scores.csv` and see its answers drawn the same way.
+- *Make a file.* Choose a starting point, move the sliders, edit the list of crews and press Run. A file of 3,000 to 5,000 rows takes 20 to 60 seconds.
+- *Read the picture.* It draws everyone who shares a phone, SIM or account. Solid circles are rings the detector got right, dashed circles are honest groups it reported, and dotted red outlines are real rings it missed. Click any cluster to read its rows.
+- *Compare.* Every run stays in a strip at the bottom with its score.
+- *Bring your own.* The lab also opens your `applications.csv`, any model in `models/`, or another detector's `scores.csv`, drawn the same way.
 
 #figure(
   table(
     columns: (1.2fr, 2fr),
     table.header([Control], [What to watch as you raise it]),
     [Families on one phone, returning customers], [More small honest groups. Score should hold; if dashed circles appear on families, the detector is over-trusting shared phones],
-    [Village shops, largest queue], [Bigger honest hubs. Watch whether shop cover rings, which hide inside a shop's queue, are still found],
+    [Village shops, largest queue], [Bigger honest hubs. Shop cover rings, which hide in a shop's queue, may be missed],
     [Shop customers from the shop's own town], [Lower it and shops serve many pin codes: the known failure. Dashed circles appear on shops],
-    [Families who also use a shop's phone], [Families and shops merge into larger tangles that rings can hide in],
     [Workplaces banking at one branch], [Honest look-alikes of branch camp rings. Watch branch camp precision],
-    [SIMs passed to a stranger], [Honest pairs that share a SIM, like slow drip handlers],
     [Crews: family and size], [Which rings are found, split or missed. Relay and slow drip are the hardest],
-    [Applications in the file, seed], [Smaller files give the detector less to measure against; a new seed shows run-to-run spread],
-    [Phone, SIM and account ids], [Shorter or numeric ids make near-misses common by chance, so the detector falls back to exact matches. The score should barely move; if it does, the detector is leaning on the shape of ids],
+    [Phone, SIM and account ids], [The score should barely move; if it does, the detector is leaning on the shape of ids],
   ),
-  caption: [The lab's controls.],
+  caption: [The main controls. The lab has a few more, for overlap between families and shops, passed-on SIMs, file size and seed.],
 )
 
-The four starting points each make one point. *Our test set* reproduces the submitted file and its 97.7. *Crowded villages* (30 shops with mostly distant customers, more families, more overlap) shows the shop failure: the score falls to 83.6 as shops merge into one honest tangle. *Nobody shares* removes the honest crowd, and the rings stand out alone. *Quiet rings only* keeps the hardest crews, relay and slow drip, so their pieces and misses are easy to inspect.
+Of the four starting points, *Our test set* reproduces the submitted file and its 97.7, and *Crowded villages* shows the shop failure: 30 shops with mostly distant customers merge into one honest tangle, and the score falls to 83.6. *Nobody shares* removes the honest crowd, and *Quiet rings only* keeps the two hardest crews, relay and slow drip.
 
 #figure(
   layout(s => box(width: s.width, height: 7cm, fill: night, radius: 8pt, clip: true, network(s.width, 7cm, data: json("crowded.json"), pad: 0.04, dot: 0.36))),
@@ -372,6 +350,29 @@ The four starting points each make one point. *Our test set* reproduces the subm
 The detector runs on numpy and scipy; training also uses scikit-learn. We used Claude Code for research, code and drafting, and ChatGPT for reviews, for the outside generator in `sim/chatgpt_suite.py` (used unchanged), for the independent benchmark, and for the shared-phone repair rule. Every result was measured by our own scripts.
 
 Matching on rare values, linking people across records and allowing for innocent sharing are established ideas, also for loan applications @fellegi @phua09 @phua12. So is finding dense, synchronised groups @copycatch @catchsync @crossspot @fraudar @slicendice. What we add is the combination: treating rings as objects to detect, training group scores on their overlap with true rings, scoring applications separately, choosing how many rings to report from the contest's own formula, and training on randomised worlds from two independent generators.
+
+= What is in the repository <repo>
+
+#block(breakable: false, figure(
+  table(
+    columns: (1.05fr, 2.4fr),
+    table.header([Path], [What it does]),
+    [#src("run.py")], [The entry point: reads an applications file, writes a score and ring id per row],
+    [#src("rings/")], [The detector. `data` reads and cleans the file, `evidence` compares rows in bits, `propose` builds candidate groups, `describe` writes the 79 facts per group, `decide` picks the rings and scores rows, `detect` runs the whole chain and the repairs, `trees` reads the saved models with numpy, `explain` writes each ring's sentence],
+    [#src("models/heads.json")], [The two trained models as plain tables of tree splits],
+    [#src("sim/")], [The generators: `world` (honest crowd), `crews` (attack families), `people` (names and places), `strangers` (the five test styles), `chatgpt_suite` (outside generator), `counter` (honest counter-cases), `files` (writes the CSVs)],
+    [#src("train.py")], [Makes the training files and fits both models],
+    [#src("cv.py"), #src("compare.py")], [Five-fold cross-validation by file type; head-to-head of models and the locked test],
+    [#src("evaluate.py"), #src("replay.py")], [The five styles, the left-out families and scoring in order of arrival],
+    [#src("rivals.py"), #src("testset_report.py")], [Simple detectors to compare against, and the test set scored by each],
+    [#src("score.py")], [The contest's scoring formula],
+    [#src("tables.py")], [Writes every result into #src("report/RESULTS.md")],
+    [#src("ringview.py")], [Writes the one-page analyst view of a file's rings],
+    [#src("lab.py"), #src("viz/")], [The lab: a local page for tuning the generator and watching the detector (@lab)],
+    [#src("figures.py")], [Computes the network pictures in this memo and the deck],
+  ),
+  caption: [The repository. `requirements.txt` is for running the detector; `requirements-train.txt` adds scikit-learn for training.],
+))
 
 #heading(numbering: none, outlined: false)[Sources]
 #bibliography("refs.yml", title: none, style: "ieee")

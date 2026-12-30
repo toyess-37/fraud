@@ -1,3 +1,5 @@
+"""Entry point: reads an applications CSV and writes a fraud score and ring id for every row."""
+
 import argparse
 import csv
 import os
